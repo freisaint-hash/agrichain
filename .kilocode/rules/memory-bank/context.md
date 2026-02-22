@@ -1,87 +1,85 @@
-# Active Context: Next.js Starter Template
+# Active Context: AgriChain Rwanda — Smart Food Supply Chain MVP
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**Project Status**: ✅ MVP Complete — Smart Food Supply Chain Management System for Rwanda
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+The template has been fully transformed into a comprehensive agricultural supply chain platform called **AgriChain Rwanda**, featuring IoT monitoring, mobile money payments, and role-based dashboards.
 
 ## Recently Completed
 
-- [x] Base Next.js 16 setup with App Router
-- [x] TypeScript configuration with strict mode
-- [x] Tailwind CSS 4 integration
-- [x] ESLint configuration
-- [x] Memory bank documentation
-- [x] Recipe system for common features
+- [x] Rwanda agriculture theme (green/yellow color scheme, Rwanda flag accents)
+- [x] Landing page with hero, features, IoT preview, role cards, Rwanda districts
+- [x] Auth: Phone-based login with SMS OTP + 3-step registration with role selection
+- [x] Farmer Dashboard: product management, harvest tracking, warehouse temperature view
+- [x] Warehouse Dashboard: inventory table, capacity bar, waste logging modal
+- [x] IoT Monitor Page: live sensor gauges (temp/humidity/weight), charts, alert config
+- [x] Seller Dashboard: stock management, traceability, reorder modal, revenue chart
+- [x] Marketplace: product grid, filters, cart sidebar, MTN/Airtel MoMo checkout
+- [x] Admin Panel: 5-tab panel (overview, users, products, waste, IoT alerts)
+- [x] API Routes: /products, /orders, /iot/data, /dashboard/summary
+- [x] Shared components: Navbar (role-aware), StatCard, ProductCard
+- [x] TypeScript types for all entities
+- [x] Mock data: Rwanda districts, crop types, warehouses, IoT readings
 
 ## Current Structure
 
 | File/Directory | Purpose | Status |
 |----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
-| `.kilocode/` | AI context & recipes | ✅ Ready |
+| `src/app/page.tsx` | Landing page | ✅ Complete |
+| `src/app/auth/login/page.tsx` | Phone OTP + email login | ✅ Complete |
+| `src/app/auth/register/page.tsx` | 3-step role-based registration | ✅ Complete |
+| `src/app/farmer/page.tsx` | Farmer dashboard | ✅ Complete |
+| `src/app/warehouse/page.tsx` | Warehouse manager dashboard | ✅ Complete |
+| `src/app/warehouse/iot/page.tsx` | Live IoT monitoring | ✅ Complete |
+| `src/app/seller/page.tsx` | Seller/vendor dashboard | ✅ Complete |
+| `src/app/marketplace/page.tsx` | Buyer marketplace + checkout | ✅ Complete |
+| `src/app/admin/page.tsx` | Admin control panel | ✅ Complete |
+| `src/app/api/products/route.ts` | Products API | ✅ Complete |
+| `src/app/api/orders/route.ts` | Orders API | ✅ Complete |
+| `src/app/api/iot/data/route.ts` | IoT data ingestion API | ✅ Complete |
+| `src/app/api/dashboard/summary/route.ts` | Dashboard stats API | ✅ Complete |
+| `src/components/layout/Navbar.tsx` | Role-aware navigation | ✅ Complete |
+| `src/components/ui/StatCard.tsx` | Reusable stat card | ✅ Complete |
+| `src/components/ui/ProductCard.tsx` | Product display card | ✅ Complete |
+| `src/lib/types.ts` | TypeScript type definitions | ✅ Complete |
+| `src/lib/mockData.ts` | Demo data for all entities | ✅ Complete |
 
-## Current Focus
+## User Roles Implemented
 
-The template is ready. Next steps depend on user requirements:
+| Role | Dashboard | Key Features |
+|------|-----------|-------------|
+| 👨‍🌾 Farmer | `/farmer` | Add harvests, view warehouse temps, track orders |
+| 🏭 Warehouse | `/warehouse` | Inventory, IoT monitoring, waste logging |
+| 🛒 Seller | `/seller` | Stock management, traceability, reorder |
+| 👤 Buyer | `/marketplace` | Browse, cart, MTN/Airtel MoMo payment |
+| 🛠️ Admin | `/admin` | Users, analytics, waste logs, IoT alerts |
 
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
+## IoT Integration
 
-## Quick Start Guide
+- **Devices**: DHT22 (temp/humidity), HX711 load cell, ESP32/Raspberry Pi, SIM800L GSM
+- **Protocol**: MQTT / HTTP REST API
+- **Alerts**: SMS via GSM when temp > 15°C or humidity > 80%
+- **Live simulation**: `useLiveData` hook simulates real-time sensor updates
 
-### To add a new page:
+## Payment Integration
 
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
-```
+- MTN Mobile Money Rwanda
+- Airtel Money Rwanda
+- Payment flow: Buyer → MoMo prompt → webhook → order marked paid
 
-### To add components:
+## API Endpoints
 
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
-```
-
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET/POST | `/api/products` | List/create products |
+| GET/POST | `/api/orders` | List/create orders |
+| GET/POST | `/api/iot/data` | IoT readings |
+| GET | `/api/dashboard/summary` | Dashboard stats |
 
 ## Session History
 
 | Date | Changes |
 |------|---------|
 | Initial | Template created with base setup |
+| 2024-02-22 | Full AgriChain Rwanda MVP built — all dashboards, IoT, marketplace, admin |
