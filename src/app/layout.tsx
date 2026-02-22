@@ -13,8 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Next.js Template",
-  description: "A minimal Next.js starter template",
+  title: "AgriChain Rwanda - Smart Food Supply Chain",
+  description:
+    "Smart Food Supply Chain Management System for Rwanda. Connecting farmers, warehouses, sellers and buyers with IoT-powered freshness monitoring.",
+  keywords: "Rwanda, agriculture, food supply chain, IoT, farmers, warehouse",
 };
 
 export default function RootLayout({
